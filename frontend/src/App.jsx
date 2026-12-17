@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Login from "./Login";
 import Sidebar from "./Sidebar";
+import { API_URL } from "./api";
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -119,7 +120,7 @@ function App() {
             setLoadingStudents(true);
 
             const response = await authenticatedFetch(
-                "http://localhost:5000/students"
+                `${API_URL}/students`
             );
 
             if (!response.ok) {
@@ -235,7 +236,7 @@ function App() {
             };
 
             const response = await authenticatedFetch(
-                "http://localhost:5000/students",
+                `${API_URL}/students`,
                 {
                     method: "POST",
 
@@ -339,7 +340,7 @@ function App() {
             };
 
             const response = await authenticatedFetch(
-                `http://localhost:5000/students/${editingId}`,
+                `${API_URL}/students/${editingId}`,
                 {
                     method: "PUT",
 
@@ -402,7 +403,7 @@ function App() {
             setDeletingId(id);
 
             const response = await authenticatedFetch(
-                `http://localhost:5000/students/${id}`,
+                `${API_URL}/students/${id}`,
                 {
                     method: "DELETE",
                 }

@@ -12,12 +12,20 @@ const authMiddleware = require("./middleware/authMiddleware");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://student-management-system-one-tau-25.vercel.app"
+];
+
+app.use(cors({
+    origin: allowedOrigins
+}));
+
 app.use(express.json());
 // Protect all student routes
 app.use("/students", authMiddleware);
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
 // Home route
 app.get("/", (req, res) => {
@@ -239,7 +247,7 @@ mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB connected successfully");
 
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });
     })
